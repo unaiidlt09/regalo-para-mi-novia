@@ -1,0 +1,467 @@
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #F4F0E9;
+    color: #263248;
+    line-height: 1.7;
+}
+
+
+/* PORTADA */
+
+.portada {
+    min-height: 100vh;
+    background-color: #202A3D;
+    color: #F4F0E9;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 30px;
+}
+
+.subtitulo,
+.etiqueta {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #BFA77E;
+    margin-bottom: 20px;
+}
+
+.portada h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.frase-portada {
+    color: #D1D5DD;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.fecha {
+    margin-top: 55px;
+    color: #BFA77E;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+
+/* BOTONES */
+
+.boton {
+    display: inline-block;
+    background-color: #BFA77E;
+    color: #202A3D;
+
+    padding: 13px 28px;
+
+    text-decoration: none;
+    border: none;
+    border-radius: 3px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background-color: #D7C5A3;
+    transform: translateY(-3px);
+}
+
+.boton-secundario {
+    margin-top: 20px;
+}
+
+
+/* INTRODUCCIÓN */
+
+.introduccion {
+    max-width: 750px;
+    margin: auto;
+    padding: 100px 25px;
+    text-align: center;
+}
+
+.introduccion h2,
+.apartado h2,
+.sorpresa h2 {
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.introduccion p:not(.etiqueta) {
+    color: #697386;
+}
+
+
+/* APARTADOS */
+
+.apartado {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 65px 35px;
+
+    background-color: #FFFFFF;
+    border-radius: 5px;
+}
+
+.numero {
+    display: block;
+    font-size: 42px;
+    color: #BFA77E;
+    margin-bottom: 15px;
+}
+
+.apartado > p:not(.etiqueta) {
+    color: #697386;
+}
+
+
+/* RECUERDOS */
+
+.recuerdo {
+    border-left: 2px solid #BFA77E;
+    padding: 10px 20px;
+    margin-top: 30px;
+}
+
+.recuerdo h3 {
+    margin-bottom: 8px;
+    font-size: 19px;
+}
+
+.recuerdo p {
+    color: #697386;
+}
+
+
+/* TARJETAS */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.tarjeta {
+    background-color: #F4F0E9;
+    padding: 25px 18px;
+    border-radius: 4px;
+}
+
+.tarjeta h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+    color: #697386;
+}
+
+
+/* SORPRESA FINAL */
+
+.sorpresa {
+    background-color: #202A3D;
+    color: #F4F0E9;
+
+    text-align: center;
+    padding: 100px 25px;
+}
+
+.sorpresa > p:not(.etiqueta) {
+    color: #D1D5DD;
+    margin-bottom: 25px;
+}
+
+.mensaje-oculto {
+    display: none;
+    max-width: 550px;
+    margin: 40px auto 0;
+    padding: 30px;
+
+    border: 1px solid #BFA77E;
+}
+
+.mensaje-oculto.visible {
+    display: block;
+    animation: aparecer 1s ease;
+}
+
+.firma {
+    margin-top: 25px;
+    color: #BFA77E;
+    font-style: italic;
+}
+.mensaje-sorpresa {
+    display: none;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.mensaje-sorpresa.visible {
+    display: block;
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #182131;
+    color: #D1D5DD;
+
+    padding: 30px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+footer a {
+    display: inline-block;
+    color: #BFA77E;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+
+/* ANIMACIÓN */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ADAPTACIÓN A MÓVILES Y TABLETS */
+
+@media (max-width: 650px) {
+
+    .apartado {
+        margin: 20px 12px;
+        padding: 40px 22px;
+    }
+
+    .introduccion {
+        padding: 70px 25px;
+    }
+
+    .apartado h2,
+    .sorpresa h2,
+    .introduccion h2 {
+        font-size: 29px;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .portada h1 {
+        font-size: 45px;
+    }
+
+}
+/* =================================
+   DISEÑO DE LA CARTA
+================================= */
+
+.pagina-carta {
+    background-color: #E9E2D7;
+    color: #343B46;
+    min-height: 100vh;
+}
+
+
+/* CABECERA */
+
+.cabecera-carta {
+    padding: 25px 7%;
+    background-color: #202A3D;
+}
+
+.volver {
+    color: #D9C6AC;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.volver:hover {
+    color: white;
+}
+
+
+/* CONTENEDOR */
+
+.contenedor-carta {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+
+/* PAPEL */
+
+.papel-carta {
+    background-color: #FFFCF6;
+    padding: 75px 85px;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+
+    border: 1px solid #E5DCCE;
+}
+
+
+/* FECHA */
+
+.fecha-carta {
+    text-align: right;
+    color: #A58D6B;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    margin-bottom: 35px;
+}
+
+
+/* TÍTULO */
+
+.papel-carta h1 {
+    text-align: center;
+    font-size: 38px;
+    font-weight: normal;
+    font-style: italic;
+
+    color: #263248;
+    margin-bottom: 20px;
+}
+
+
+/* SEPARADOR */
+
+.separador {
+    width: 65px;
+    height: 2px;
+
+    background-color: #BFA77E;
+
+    margin: 0 auto 45px;
+}
+
+
+/* TEXTO */
+
+.texto-carta p {
+    font-size: 17px;
+    line-height: 2;
+
+    margin-bottom: 25px;
+
+    color: #454B55;
+    text-align: left;
+}
+
+
+/* FINAL Y FIRMA */
+
+.final-carta {
+    margin-top: 55px;
+    text-align: right;
+}
+
+.final-carta p {
+    color: #454B55;
+    font-size: 16px;
+}
+
+.firma-carta {
+    font-size: 32px !important;
+    font-style: italic;
+    color: #9B805D !important;
+
+    margin-top: 15px;
+}
+
+
+/* PIE */
+
+.pie-carta {
+    background-color: #202A3D;
+    padding: 30px;
+    text-align: center;
+}
+
+.pie-carta a {
+    color: #D9C6AC;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 650px) {
+
+    .contenedor-carta {
+        margin: 25px auto;
+        padding: 0 12px;
+    }
+
+    .papel-carta {
+        padding: 40px 24px;
+    }
+
+    .papel-carta h1 {
+        font-size: 30px;
+    }
+
+    .texto-carta p {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .fecha-carta {
+        font-size: 10px;
+    }
+
+    .final-carta {
+        margin-top: 40px;
+    }
+
+}
